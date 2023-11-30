@@ -1,7 +1,5 @@
 # Developer Guide
 
----
-
 ## Setting Up the Project Environment Locally
 
 ### Forking the Repository:
