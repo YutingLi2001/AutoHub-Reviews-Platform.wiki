@@ -12,7 +12,7 @@ In this wiki, you'll find all the essential information about AutoHub Reviews, n
 1. [Introduction](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Introduction) - Delve into the essence of AutoHub Reviews, understanding its purpose, scope, and the value it brings to users and dealerships alike.
 2. [Developer Guide](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Developer-Guide) - Comprehensive documentation designed for developers, covering the technical aspects of AutoHub Reviews. It includes setting up the development environment, understanding the codebase, contributing to development, and guidelines for deploying and maintaining the application.
 3. [User Guide](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/User-Guide) - Detailed information on how to navigate and make the most out of the features available on AutoHub Reviews, tailored for different user roles.
-4. [Features](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Features) - An in-depth look at the innovative features of AutoHub Reviews, explaining how each aspect contributes to improving the car dealership experience.
+4. [Features & Technical Architecture](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Features-&-Technical-Architecture) - An in-depth look at the innovative features of AutoHub Reviews, explaining how each aspect contributes to improving the car dealership experience.
 
 We encourage you to explore these pages to gain a comprehensive understanding of AutoHub Reviews and how it can enhance your experience in the world of car dealerships.
 
