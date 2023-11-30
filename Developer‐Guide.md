@@ -1,4 +1,4 @@
-# AutoHub Reviews Project Wiki - Developer Guide
+# Developer Guide
 
 ---
 
