@@ -9,10 +9,10 @@ Welcome to the official project wiki of **AutoHub Reviews**. This platform is de
 In this wiki, you'll find all the essential information about AutoHub Reviews, neatly organized across various sections. Whether you're looking to get started, understand more about our features, or simply want to learn how to use the platform, you're in the right place.
 
 **Explore Our Wiki:**
-1. [Introduction](Introduction.md) - Delve into the essence of AutoHub Reviews, understanding its purpose, scope, and the value it brings to users and dealerships alike.
-2. [Getting Started](Getting-Started.md) - Your guide to installing and setting up AutoHub Reviews, including all necessary prerequisites and step-by-step instructions.
-3. [User Guide](User-Guide.md) - Detailed information on how to navigate and make the most out of the features available on AutoHub Reviews, tailored for different user roles.
-4. [Features](Features.md) - An in-depth look at the innovative features of AutoHub Reviews, explaining how each aspect contributes to improving the car dealership experience.
+1. [Introduction](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Introduction) - Delve into the essence of AutoHub Reviews, understanding its purpose, scope, and the value it brings to users and dealerships alike.
+2. [Getting Started](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Getting-Started) - Your guide to installing and setting up AutoHub Reviews, including all necessary prerequisites and step-by-step instructions.
+3. [User Guide](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/User-Guide) - Detailed information on how to navigate and make the most out of the features available on AutoHub Reviews, tailored for different user roles.
+4. [Features](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/wiki/Features) - An in-depth look at the innovative features of AutoHub Reviews, explaining how each aspect contributes to improving the car dealership experience.
 
 We encourage you to explore these pages to gain a comprehensive understanding of AutoHub Reviews and how it can enhance your experience in the world of car dealerships.
 
