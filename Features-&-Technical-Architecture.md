@@ -28,7 +28,7 @@ The Features Page of AutoHub Reviews provides a comprehensive look at both the t
 
 ---
 
-# AutoHub Reviews Project Wiki - Technical Architecture
+# Technical Architecture
 
 ---
 
