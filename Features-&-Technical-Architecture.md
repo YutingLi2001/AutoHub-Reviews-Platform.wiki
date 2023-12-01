@@ -17,14 +17,12 @@ The Features Page of AutoHub Reviews provides a comprehensive look at both the t
 - **Emotion Analysis:** Leveraging Watson Natural Language Understanding for deeper sentiment analysis in reviews.
 
 ### For Registered Users
-- **Personalized Accounts:** Create accounts to write reviews and manage profiles.
+- **Personalized Accounts:** Create accounts to write reviews.
 - **Review Submission:** Contribute by sharing experiences at dealership branches.
-- **Profile Management:** Keep track of interaction history and reviews with updated personal profiles.
 
 ### For Admin Users
-- **Review Moderation:** Ensure review authenticity and appropriateness.
 - **Data Insights:** Access analytics for customer sentiment and trend analysis.
-- **Branch Management:** Update and maintain accurate dealership information.
+- **App Management:** Update and maintain accurate vehicle information.
 
 ---
 
