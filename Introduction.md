@@ -6,8 +6,7 @@ Welcome to AutoHub Reviews, a platform transforming the car dealership experienc
 
 AutoHub Reviews stands out in the digital automotive marketplace. We offer a unique blend of comprehensive reviews and search functionality, making us a leader in revolutionizing the car dealership experience.
 
-**Screenshot 1: Homepage Overview**
-Here's a glimpse of our user-friendly homepage, highlighting our intuitive search bar and featured reviews.
+![User Interface](AutoHub-Reviews-Platform/wiki-assets/introduction/userinterface)
 
 ## Purpose and Goals
 
