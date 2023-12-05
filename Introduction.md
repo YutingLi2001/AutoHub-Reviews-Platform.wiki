@@ -6,7 +6,7 @@ Welcome to AutoHub Reviews, a platform transforming the car dealership experienc
 
 AutoHub Reviews stands out in the digital automotive marketplace. We offer a unique blend of comprehensive reviews and search functionality, making us a leader in revolutionizing the car dealership experience.
 
-![User Interface](AutoHub-Reviews-Platform/wiki-assets/introduction/userinterface)
+![User Interface](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/introduction/userinterface.png)
 
 ## Purpose and Goals
 
@@ -23,10 +23,8 @@ AutoHub Reviews taps into various key areas of business potential:
 - **Market Differentiation**
 - **Customer Loyalty and Trust**
 - **Data-Driven Insights for Businesses**
-- **Advertising and Partnership Opportunities**
 
-**Screenshot 2: Dealership Review List**
-This screenshot showcases how our platform lists reviews for a specific dealership, offering comprehensive insights from various customers.
+![Dealership Reviews](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/introduction/review%20lists.png)
 
 ## Target Audience
 
@@ -37,11 +35,9 @@ Our platform serves a diverse audience, including car buyers and owners, dealers
 AutoHub Reviews is equipped with several standout features:
 - Comprehensive Dealership Database
 - Unbiased, Customer-Generated Reviews
-- Intuitive Search Functionality
-- Emotion Analysis Tool
+- Emotion Analysis Tool using [IBM Watson Natural Language Understanding](https://www.ibm.com/products/natural-language-understanding)
 
-**Screenshot 3: Adding a Review**
-Here, we demonstrate how a signed-in user can add a review, illustrating our platform's ease of use and user engagement.
+![Adding Reviews](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/introduction/adding%20review.png)
 
 ## Vision for the Future
 
