@@ -1,239 +1,242 @@
 # Developer Guide for AutoHub Reviews Platform
+
 ---
 
+## Setting Up the AutoHub Reviews Platform Locally
 
-# APP Installation
-## Setting Up the Project Environment Locally
+This guide details the process of establishing the AutoHub Reviews Platform environment on your local system.
 
-This guide provides step-by-step instructions for setting up the AutoHub Reviews Platform project environment on your local machine. 
+## Repository Forking Process:
+1. **Repository Access:** Visit [AutoHub Reviews on GitHub](https://github.com/YutingLi2001/AutoHub-Reviews-Platform).
+2. **Fork Creation:** Click 'Fork' in the top-right corner to fork the repository into your account.
 
-### Forking the Repository:
-1. **Visit the Repository:** Go to [AutoHub Reviews on GitHub](https://github.com/YutingLi2001/AutoHub-Reviews-Platform).
-2. **Create Your Fork:** Click the 'Fork' button in the upper right corner to fork the repository into your GitHub account.
-
-### Cloning the Repository:
-1. **Prepare Your Local Environment:** Open your Terminal (macOS/Linux) or Command Prompt (Windows).
-2. **Clone the Repository:** Run the following command:
+## Repository Cloning:
+1. **Local Environment Preparation:** Open Terminal (macOS/Linux) or Command Prompt (Windows).
+2. **Repository Cloning Command:** Execute:
    ```bash
    git clone https://github.com/YutingLi2001/AutoHub-Reviews-Platform
    ```
 
-### Setting Up an Integrated Development Environment (IDE):
-1. **Install Visual Studio Code:** If you haven't already, download VS Code from [here](https://code.visualstudio.com/).
-2. **Open the Project:** 
-   - Start VS Code.
-   - Navigate to ‘File’ > ‘Open Folder’. Select the `AutoHub-Reviews-Platform` folder you cloned.
-3. **Access the Terminal in VS Code:** Go to ‘View’ > ‘Terminal’ or press `Ctrl+``.
+## Integrated Development Environment Setup:
+1. **Visual Studio Code Installation:** Download from [here](https://code.visualstudio.com/) if not installed.
+2. **Project Opening:**
+   - Launch VS Code.
+   - Go to ‘File’ > ‘Open Folder’. Choose `AutoHub-Reviews-Platform` folder.
+3. **Terminal Access in VS Code:** Select ‘View’ > ‘Terminal’ or press `Ctrl+``.
 
-### Installing Dependencies:
-1. **Move to the Project Directory:** In your terminal, navigate to the project folder:
+## Dependencies Installation:
+1. **Project Directory Navigation:** In the terminal, move to the project folder:
    ```bash
    cd AutoHub-Reviews-Platform/server
    ```
-2. **Install Required Packages:** Execute the following command:
+2. **Package Installation Command:** Run:
    ```bash
    python3 -m pip install -U -r requirements.txt
    ```
-   This will install packages like Django, Pillow, gunicorn, and various IBM libraries listed in `requirements.txt`.
+   Installs Django, Pillow, gunicorn, and IBM-specific libraries from `requirements.txt`.
 
-### Running the Server:
-1. **Launch the Server:** Use this command:
+## Server Launch:
+1. **Server Start Command:**
    ```bash
    python3 manage.py runserver
    ```
-2. **Access the Web Application:** Open your browser and visit `http://localhost:8000/djangoapp/`. Remember to append `/djangoapp` at the end of the URL.
+2. **Web Application Access:** Open a browser and go to `http://localhost:8000/djangoapp/`.
 
+---
 
+## Containerization & Deployment with IBM Cloud
 
+### Preliminary Requirements:
+- Ensure Docker and Kubernetes are installed.
+- IBM Cloud CLI must be installed and configured.
 
-## Containerization and Deployment Guide using IBM Cloud
+### Deployment Steps:
 
-### Prerequisites:
-- Docker and Kubernetes should be installed on your system.
-- IBM Cloud CLI should be installed and configured.
-
-### General Steps:
-
-1. **Set the Namespace:**
-get your name space:
-echo $MY_NAMESPACE
-   MY_NAMESPACE=$(ibmcloud cr namespaces | grep sn-labs-)
-
-
-2. **Build Docker Image:**
-
-Perform a docker build with the Dockerfile in the current directory; this process might take up to few minutes
-
-docker build -t us.icr.io/$MY_NAMESPACE/dealership .
-
-when it's done, the terminal will notify you that the image is successfully built and tagged
-
-Next, push the image to the container registry:
-
-docker push us.icr.io/$MY_NAMESPACE/dealership
-
-again, when it's done the terminal shall shown as below: 
-
-You can check all your ibmcloud image using the command 
-ibmcloud cr images
-At this step, your dealder image should be shown at the top if it is the latest image that you have created
-
-Nest, 
-
-Please enter your namespace in place of $MY_NAMESPACE in the deploy.yaml\
-
-
-
-4. **Deploy with Kubernetes:**
-   - Apply deployment configuration:
+1. **Namespace Setting:**
+   - Retrieve your namespace:
+     ```bash
+     echo $MY_NAMESPACE
+     MY_NAMESPACE=$(ibmcloud cr namespaces | grep sn-labs-)
      ```
+
+2. **Docker Image Building:**
+   - Build Docker image using Dockerfile:
+     ```bash
+     docker build -t us.icr.io/$MY_NAMESPACE/dealership .
+     ```
+   - Push the built image to the container registry:
+     ```bash
+     docker push us.icr.io/$MY_NAMESPACE/dealership
+     ```
+   - Verify IBM Cloud images:
+     ```bash
+     ibmcloud cr images
+     ```
+   - Update `$MY_NAMESPACE` in `deploy.yaml` with your namespace.
+
+4. **Kubernetes Deployment:**
+   - Apply deployment configuration:
+     ```bash
      kubectl apply -f deployment.yaml
      ```
-you can verify your deployment status using 
-kubectl get deployments
-
-5. **Port Forwarding:**
-   - Forward port for local access:
+   - Check deployment status:
+     ```bash
+     kubectl get deployments
      ```
+
+5. **Port Forwarding Setup:**
+   - Execute port forwarding:
+     ```bash
      kubectl port-forward deployment.apps/dealership 8000:8000
      ```
-   - Access the app at port 8000.
-again, make sure to add the 'djangoapp' at the end of the url
-if everything was set up correctly, you shall see the same user interface as the local deployjment.
+   - Application should be accessible on port 8000. Add 'djangoapp' to the URL.
+   - The interface should match the local deployment if correctly set up.
 
+---
 
 # APP MODIFICATION
 
-## Database Configuration with IBM Cloudant
+## Managing Users & Cars via Django Admin Interface
 
-### Obtaining IBM Cloudant Service Credentials:
-1. **Verify IAM Authentication:** Ensure your Cloudant instance uses IAM for authentication.
-2. **Accessing Service Credentials:**
-   - Go to your [IBM Cloud resources page](https://cloud.ibm.com/resources).
-   - Find and select the Cloudant service (or create a new one at [IBM Cloudant Service](https://cloud.ibm.com/catalog/services/cloudant)).
-   - Click "Service credentials" in the sidebar.
-   - Create new credentials using the default options.
-   - Note down the `apikey` and `url` from the created credentials.
+This section outlines how to manage users and vehicles through Django's admin interface. It includes instructions for modifying and migrating models.
 
-### Creating Databases in Cloudant:
-1. **Using the Cloudant Interface:** Create two non-partitioned databases named `dealerships` and `reviews`.
+### Enhancing Model Capabilities
+- **Model Location:** Navigate to `server/djangoapp/models.py` for model modifications.
+- **Post-Modification Steps:** Post updates, conduct migrations to apply changes.
 
-### Installing `couchimport` Tool:
-1. **Install couchimport:** If not already installed, execute:
+### Executing Migrations
+1. **Migrations Generation:** Use this command to create migration files:
+   ```bash
+   python3 manage.py makemigrations
+   ```
+2. **Applying Migrations:** Implement the changes with:
+   ```bash
+   python3 manage.py migrate
+   ```
+   - **Note:** Resolve model migration errors by deleting `db.sqlite3` and rerunning migrations.
+
+### Superuser Account Setup
+1. **Superuser Creation:** Utilize the following command in the terminal:
+   ```bash
+   python3 manage.py createsuperuser
+   ```
+2. **Completion of Setup:** Follow prompts to finalize your superuser account.
+
+### Django Admin Panel Access
+1. **Server Launch:** Start the server using:
+   ```bash
+   python3 manage.py runserver
+   ```
+2. **Admin Panel Entry:** Navigate to `http://localhost:8000/admin` (append `/admin` to the URL).
+3. **Login Process:** Enter using your superuser credentials.
+4. **Users & Vehicles Management:** Manage user accounts and vehicle details (makes and models), saving changes with 'Save'.
+
+---
+
+## Backend Operations on IBM Cloud
+
+The `server/djangoapp/view.py` file includes backend services hosted on IBM Cloud, accessible via cloud API URLs. These services, created with FaaS (Function-as-a-Service), can be extended following the provided guide.
+
+### IBM Cloudant Service Credentials Acquisition
+- **Authentication Confirmation:** Verify that Cloudant employs IAM authentication.
+- **Credential Retrieval:**
+  - Visit the [IBM Cloud resources page](https://cloud.ibm.com/resources).
+  - Choose or establish a Cloudant service.
+  - Opt for "Service credentials" and generate new ones.
+  - Record the `apikey` and `url`.
+
+## IBM Cloudant Database Setup
+
+For this project, IBM Cloudant handles all database operations.
+
+### IBM Cloudant Service Credentials:
+1. **Service Credential Access:**
+   - Visit the [IBM Cloud resources page](https://cloud.ibm.com/resources).
+   - Select or create a Cloudant service at [IBM Cloudant Service](https://cloud.ibm.com/catalog/services/cloudant).
+   - Choose "Service credentials" and produce new ones.
+   - Note the `apikey` and `url`.
+
+### Cloudant Databases Creation:
+1. **Database Formation:** Establish two non-partitioned databases, `dealerships` and `reviews`.
+
+### `couchimport` Tool Installation:
+1. **couchimport Setup:** If not installed, run:
    ```bash
    npm install -g couchimport
    ```
 
-### Setting Environment Variables:
-1. **Configure Your Credentials:** Replace placeholders with your specific Cloudant credentials:
+### Environment Variable Configuration:
+1. **Credentials Setup:** Replace placeholders with your Cloudant details:
    ```bash
    export IAM_API_KEY="REPLACE_WITH_YOUR_APIKEY"
    export COUCH_URL="REPLACE_WITH_YOUR_URL"
    ```
 
-### Preparing Data for Import:
-1. **Navigate to Data Folder:** In your local repository, go to the `data` folder:
+### Data Preparation for Import:
+1. **Data Directory Navigation:** Access the `data` folder in your repository:
    ```bash
    cd cloudant/data
    ```
 
-### Importing Data to Cloudant:
-1. **Import Dealership Data:** Run the following to import data into the `dealerships` database:
+### Data Import to Cloudant:
+1. **Dealership Data Import:** Execute below for the `dealerships` database:
    ```bash
    cat ./dealerships.json | couchimport --type "json" --jsonpath "dealerships.*" --database dealerships
    ```
-2. **Import Reviews Data:** Similarly, import data into the `reviews` database:
+2. **Reviews Data Import:** For the `reviews` database:
    ```bash
    cat ./reviews.json | couchimport --type "json" --jsonpath "reviews.*" --database reviews
    ```
 
-## User & Car Management Using Django Administration
+For database modification and deletion in IBM Cloudant, refer to the following instructions:
 
-This section covers the management of users and vehicles using Django's administration interface, along with steps to modify and migrate models.
+### Modifying Cloudant Database Data:
 
-### Extending Model Functionality
-- **Location of Models:** To modify models, navigate to `server/djangoapp/models.py`.
-- **After Modifications:** Once you've updated the models, you need to migrate these changes.
-
-### Running Migrations
-1. **Create Migrations:** Execute the command to generate migration files:
-   ```bash
-   python3 manage.py makemigrations
-   ```
-2. **Apply Migrations:** Run the migrations to apply changes:
-   ```bash
-   python3 manage.py migrate
-   ```
-   - **Note:** If there are errors related to model migrations, consider deleting `db.sqlite3` and rerunning the migration commands.
-
-### Setting Up a Superuser Account
-1. **Create a Superuser:** In the terminal, use this command:
-   ```bash
-   python3 manage.py createsuperuser
-   ```
-2. **Follow the On-Screen Instructions:** Set up your superuser account by following the prompts.
-
-### Accessing the Django Admin Panel
-1. **Start the Server:** Launch your server with:
-   ```bash
-   python3 manage.py runserver
-   ```
-2. **Access the Admin Panel:** Visit `http://localhost:8000/admin`. Ensure to append `/admin` to the URL.
-3. **Login:** Use the superuser credentials you created to log in.
-4. **Manage Users and Vehicles:** Here, you can administer user accounts and vehicle information (car makes and models). After entering information, click 'Save' to update your lists.
-
----
-
-## Backend Services Using IBM Cloud
-
-The `server/djangoapp/view.py` file contains several backend services hosted on IBM Cloud, accessed via cloud API URLs. 
-
-### Obtaining IBM Cloudant Service Credentials
-- **Verify Authentication:** Ensure Cloudant uses IAM authentication.
-- **Access Credentials:**
-  - Visit [IBM Cloud resources](https://cloud.ibm.com/resources).
-  - Select or create a Cloudant service.
-  - Click "Service credentials" and create new credentials.
-  - Note down `apikey` and `url`.
-
-### Creating Cloudant Databases
-1. **Using Cloudant UI:** Create two databases: `dealerships` and `reviews`.
-
-### Installing `couchimport`
-- **Installation Command:** If not installed, run:
-  ```bash
-  npm install -g couchimport
-  ```
-
-### Setting Environment Variables
-- **Configure Credentials:** Replace placeholders with actual credentials:
-  ```bash
-  export IAM_API_KEY="YOUR_APIKEY"
-  export COUCH_URL="YOUR_URL"
-  ```
-
-### Importing Data into Cloudant
-1. **Navigate to Data Folder:** Go to `cloudant/data` in your repository.
-2. **Import Data:** Use these commands to import data:
-   - For dealerships:
+1. **Document Updates:**
+   - Retrieve, modify, and re-save the document for updates. Include the `_rev` (revision) field.
+   - Use Cloudant dashboard or API for fetch, edit, and save operations.
+   - Update API Call Example:
      ```bash
-     cat ./dealerships.json | couchimport --type "json" --jsonpath "dealerships.*" --database dealerships
+     curl -X PUT $COUCH_URL/dealerships/<DOCUMENT_ID> \
+     -H "Content-Type: application/json" \
+     -d '{"_id": "<DOCUMENT_ID>", "_rev": "<REVISION_ID>", "modified_field": "new_value"}'
      ```
-   - For reviews:
+   - Substitute `<DOCUMENT_ID>`, `<REVISION_ID>`, and data as needed.
+
+2. **Document Addition:**
+   - Add documents using the POST method.
+   - Document Addition API Call Example:
      ```bash
-     cat ./reviews.json | couchimport --type "json" --jsonpath "reviews.*" --database reviews
+     curl -X POST $COUCH_URL/dealerships \
+     -H "Content-Type: application/json" \
+    
+
+ -d '{"new_field": "value"}'
      ```
 
-### Creating Backend Services with IBM Cloud Functions
-1. **Access IBM Cloud Resources:** Go to [IBM Cloud resources](https://cloud.ibm.com/resources).
-2. **Create and Configure Action:**
-   - In the "Functions" section, select "Actions."
-   - Create a new action, providing a name and description.
-   - Update the action's code to your requirements.
-   - Save and test the action.
-3. **Enable as Web Action:**
-   - In "Endpoints," enable the action as a Web Action.
-   - Note the Public and POST URLs for access.
+### Data or Database Deletion:
 
+1. **Document Deletion:**
+   - Deletion requires `_id` and `_rev`.
+   - Deletion API Call Format:
+     ```bash
+     curl -X DELETE $COUCH_URL/dealerships/<DOCUMENT_ID>?rev=<REVISION_ID>
+     ```
+   - Replace `<DOCUMENT_ID>` and `<REVISION_ID>` accordingly.
 
+2. **Database Removal:**
+   - Use the DELETE method for database elimination.
+   - Irreversible Action Alert: This deletes all database data.
+   - Database Deletion API Call Example:
+     ```bash
+     curl -X DELETE $COUCH_URL/dealerships
+     ```
+   - Change `dealerships` to the targeted database.
 
+### Cautionary Notes:
+
+- Verify permissions and rights before executing these operations.
+- Exercise caution with delete operations; database deletions are irreversible.
+- Consider the IBM Cloudant dashboard for a more graphical approach.
+
+Replace placeholders like `$COUCH_URL`, `<DOCUMENT_ID>`, and `<REVISION_ID>` with your specific Cloudant details and document information.
