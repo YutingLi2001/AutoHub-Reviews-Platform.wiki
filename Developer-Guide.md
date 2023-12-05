@@ -53,6 +53,8 @@ This guide details the process of establishing the AutoHub Reviews Platform envi
    ```
 2. **Web Application Access:** Open a browser and go to `http://localhost:8000/djangoapp/`.
 
+![deployed on port 8000](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/server%20run%20on%208000.png)
+
 ---
 
 ## Containerization & Deployment with IBM Cloud
@@ -75,14 +77,23 @@ This guide details the process of establishing the AutoHub Reviews Platform envi
      ```bash
      docker build -t us.icr.io/$MY_NAMESPACE/dealership .
      ```
+
+![build image](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/build%20image.png)
+
    - Push the built image to the container registry:
      ```bash
      docker push us.icr.io/$MY_NAMESPACE/dealership
      ```
+
+[https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/push%20image.png](push image)
+
    - Verify IBM Cloud images:
      ```bash
      ibmcloud cr images
      ```
+
+![get image](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/get%20image.png)
+
    - Update `$MY_NAMESPACE` in `deploy.yaml` with your namespace.
 
 4. **Kubernetes Deployment:**
@@ -90,10 +101,15 @@ This guide details the process of establishing the AutoHub Reviews Platform envi
      ```bash
      kubectl apply -f deployment.yaml
      ```
+
+![deploy](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/create%20deployment.png)
+
    - Check deployment status:
      ```bash
      kubectl get deployments
      ```
+
+![get deployment](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/get%20deployment.png)
 
 5. **Port Forwarding Setup:**
    - Execute port forwarding:
@@ -102,6 +118,8 @@ This guide details the process of establishing the AutoHub Reviews Platform envi
      ```
    - Application should be accessible on port 8000. Add 'djangoapp' to the URL.
    - The interface should match the local deployment if correctly set up.
+
+![user interface](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/introduction/userinterface.png)
 
 ---
 
@@ -140,13 +158,61 @@ This section outlines how to manage users and vehicles through Django's admin in
    ```
 2. **Admin Panel Entry:** Navigate to `http://localhost:8000/admin` (append `/admin` to the URL).
 3. **Login Process:** Enter using your superuser credentials.
+
+![admin log in](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/admin%20log%20in.png)
+
 4. **Users & Vehicles Management:** Manage user accounts and vehicle details (makes and models), saving changes with 'Save'.
+
+![admin page](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/admin%20page.png)
+
+![add carmake](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/add%20carmake.png)
+
+![carmake added](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/carmake%20added.png)
 
 ---
 
 ## Backend Operations on IBM Cloud
 
 The `server/djangoapp/view.py` file includes backend services hosted on IBM Cloud, accessible via cloud API URLs. These services, created with FaaS (Function-as-a-Service), can be extended following the provided guide.
+
+![api urls](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/api%20urls.png)
+
+This guide details how to extend backend services in `server/djangoapp/view.py`, hosted on IBM Cloud using Function-as-a-Service (FaaS).
+
+### Overview of IBM Cloud Functions
+- **Access Point:** IBM Cloud Functions dashboard within the IBM Cloud account.
+- **FaaS Concept:** Understand the basics of Function-as-a-Service and its application.
+
+### Preparing to Extend Services
+- **Existing Backend Analysis:** Review the `server/djangoapp/view.py` file to comprehend the current cloud functions.
+- **Input/Output Structure:** Grasp the input and output format of the existing functions.
+
+### Creating and Deploying a New Function
+1. **Function Creation:**
+   - Navigate to 'Create' in the IBM Cloud Functions dashboard.
+   - Choose 'Action', select the runtime, name your action, and set limits.
+2. **Function Development:**
+   - Write and locally test your function, ensuring JSON compatibility.
+3. **Function Deployment:**
+   - Upload or input your function code in the IBM Cloud Functions dashboard.
+   - Deploy the action.
+
+### Integrating with Django Backend
+- **Function Integration:** Modify `server/djangoapp/view.py` to invoke the new cloud function.
+- **API Endpoint Usage:** Use IBM Cloud Functions API for function calls.
+- **Error Handling:** Implement robust error handling and response parsing.
+
+### Testing and Monitoring
+- **Local Testing:** Test the updated Django application for proper function integration.
+- **Cloud Monitoring:** Use IBM Cloud monitoring tools for performance analysis and error identification.
+
+### Advanced Function Management (Optional)
+- **Trigger Setup:** Create triggers for automatic function activation.
+- **Debugging:** Employ IBM Cloud logging features for troubleshooting.
+
+### Getting the URL for your endpoint for deployment: 
+
+![get url](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/get%20the%20endpoint's%20URL.png)
 
 ### IBM Cloudant Service Credentials Acquisition
 - **Authentication Confirmation:** Verify that Cloudant employs IAM authentication.
@@ -198,6 +264,9 @@ For this project, IBM Cloudant handles all database operations.
    ```bash
    cat ./reviews.json | couchimport --type "json" --jsonpath "reviews.*" --database reviews
    ```
+3. **If everything has been done correctly for cloudant operation, you should be able to see the following by accessing your database:
+
+![cloudant](https://github.com/YutingLi2001/AutoHub-Reviews-Platform/blob/master/wiki-assets/developer-guide/cloudant.png)
 
 For database modification and deletion in IBM Cloudant, refer to the following instructions:
 
