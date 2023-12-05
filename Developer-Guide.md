@@ -6,25 +6,25 @@
 
 This guide details the process of establishing the AutoHub Reviews Platform environment on your local system.
 
-## Repository Forking Process:
+### Repository Forking Process:
 1. **Repository Access:** Visit [AutoHub Reviews on GitHub](https://github.com/YutingLi2001/AutoHub-Reviews-Platform).
 2. **Fork Creation:** Click 'Fork' in the top-right corner to fork the repository into your account.
 
-## Repository Cloning:
+### Repository Cloning:
 1. **Local Environment Preparation:** Open Terminal (macOS/Linux) or Command Prompt (Windows).
 2. **Repository Cloning Command:** Execute:
    ```bash
    git clone https://github.com/YutingLi2001/AutoHub-Reviews-Platform
    ```
 
-## Integrated Development Environment Setup:
+### Integrated Development Environment Setup:
 1. **Visual Studio Code Installation:** Download from [here](https://code.visualstudio.com/) if not installed.
 2. **Project Opening:**
    - Launch VS Code.
    - Go to ‘File’ > ‘Open Folder’. Choose `AutoHub-Reviews-Platform` folder.
 3. **Terminal Access in VS Code:** Select ‘View’ > ‘Terminal’ or press `Ctrl+``.
 
-## Dependencies Installation:
+### Dependencies Installation:
 1. **Project Directory Navigation:** In the terminal, move to the project folder:
    ```bash
    cd AutoHub-Reviews-Platform/server
@@ -35,7 +35,18 @@ This guide details the process of establishing the AutoHub Reviews Platform envi
    ```
    Installs Django, Pillow, gunicorn, and IBM-specific libraries from `requirements.txt`.
 
-## Server Launch:
+### Executing Migrations
+1. **Migrations Generation:** Use this command to create migration files:
+   ```bash
+   python3 manage.py makemigrations djangoapp
+   ```
+2. **Applying Migrations:** Implement the changes with:
+   ```bash
+   python3 manage.py migrate
+   ```
+   - **Note:** Resolve model migration errors by deleting `db.sqlite3` and rerunning migrations.
+
+### Server Launch:
 1. **Server Start Command:**
    ```bash
    python3 manage.py runserver
@@ -107,7 +118,7 @@ This section outlines how to manage users and vehicles through Django's admin in
 ### Executing Migrations
 1. **Migrations Generation:** Use this command to create migration files:
    ```bash
-   python3 manage.py makemigrations
+   python3 manage.py makemigrations djangoapp
    ```
 2. **Applying Migrations:** Implement the changes with:
    ```bash
